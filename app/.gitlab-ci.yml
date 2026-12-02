@@ -1,0 +1,12 @@
+stages:
+  - pre-commit
+  - test
+
+sast:
+  stage: test
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - project: "resources/common-jobs"
+    file:
+      - "/pre-commit/pre-commit.v1.gitlab-ci.yaml"
