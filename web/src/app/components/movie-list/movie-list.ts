@@ -1,18 +1,18 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Movie } from '../../models/Movie';
 import { MovieApi } from '../../services/movie-api';
 import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-
+import { MovieItem } from './movie-item/movie-item';
 
 @Component({
-  imports: [],
+  imports: [MovieItem],
   selector: 'app-movie-list',
   styleUrl: './movie-list.css',
   templateUrl: './movie-list.html'
 })
 export class MovieList implements OnInit, OnDestroy {
-  movieList!: Movie[];
+  movieList = signal<Movie[]>([]);
   private subscription: Subscription = new Subscription();
   constructor(private api: MovieApi) {}
   ngOnInit(): void {
@@ -22,7 +22,7 @@ export class MovieList implements OnInit, OnDestroy {
     this.subscription.add(
       this.api.getMovieList().subscribe({
         next: (movieList: Movie[]): void => {
-          this.movieList = movieList;
+          this.movieList.set(movieList);
         },
         error: (e: HttpErrorResponse) => {
           throw Error(`Cannot connect to API: Error: ${e.status} - ${e.message}`);

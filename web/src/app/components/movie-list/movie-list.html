@@ -1,1 +1,17 @@
-<p>movie-list works!</p>
+<div class="row">
+    <div class="col-12">
+        <div id="movies" class="shadow p-4 rounded">
+            <div class="d-flex flex-wrap justify-content-between">
+                <h2 class="fw-bold">Films</h2>
+            </div>
+            <hr />
+            <div class="movie-container">
+                @for(movie of movieList(); track movie.id){
+                    <app-movie-item [movie]="movie"></app-movie-item>
+                }@empty {
+                    <p>No movies found</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

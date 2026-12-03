@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
     providedIn: 'root'
 })
 export class MovieApi {
-    readonly API_URL: string = 'http://localhost:8000/api/v1/movies'
+    readonly API_URL: string = 'http://localhost:8000/api/v1'
     private http: HttpClient = inject(HttpClient)
     constructor() { }
     getMovieList(): Observable<Movie[]> {
