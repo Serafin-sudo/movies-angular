@@ -9,8 +9,14 @@ import { HttpClient } from '@angular/common/http';
 export class MovieApi {
     readonly API_URL: string = 'http://localhost:8000/api/v1'
     private http: HttpClient = inject(HttpClient)
+    
     constructor() { }
+
     getMovieList(): Observable<Movie[]> {
-    return this.http.get<Movie[]>(`${this.API_URL}/movies/`);
- }
+        return this.http.get<Movie[]>(`${this.API_URL}/movies/`);
+    }
+
+    deleteMovie(movieId: number): Observable<Movie> {
+        return this.http.delete<Movie>(`${this.API_URL}/movies/${movieId}/`)
+    }
 }

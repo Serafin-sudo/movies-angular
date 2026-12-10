@@ -6,8 +6,11 @@
             </div>
             <hr />
             <div class="movie-container">
-                @for(movie of movieList(); track movie.id){
-                    <app-movie-item [movie]="movie"></app-movie-item>
+                @for(movie of movieList(); track $index){
+                    <app-movie-item
+                    [movie]="movie"
+                    (deleteMovieEvent)="onDeleteMovie(movie.id)">
+                    </app-movie-item>
                 }@empty {
                     <p>No movies found</p>
                 }
