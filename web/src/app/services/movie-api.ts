@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Movie } from '../models/Movie';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { StreamingChannel } from '../models/StreamingChannel';
 
 @Injectable({
     providedIn: 'root'
@@ -14,6 +15,14 @@ export class MovieApi {
 
     getMovieList(): Observable<Movie[]> {
         return this.http.get<Movie[]>(`${this.API_URL}/movies/`);
+    }
+
+    getChannelList(): Observable<StreamingChannel[]> {
+        return this.http.get<StreamingChannel[]>(`${this.API_URL}/streaming-channels/`);
+    }
+
+    addMovie(movie: Movie): Observable<Movie> {
+        return this.http.post<Movie>(`${this.API_URL}/movies/`, movie);
     }
 
     deleteMovie(movieId: number): Observable<Movie> {

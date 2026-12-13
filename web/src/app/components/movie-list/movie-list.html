@@ -18,3 +18,7 @@
         </div>
     </div>
 </div>
+<app-movie-modal
+    [channelList]="channelList()"
+    (addMovieEvent)="onAddMovie($event)">
+</app-movie-modal>

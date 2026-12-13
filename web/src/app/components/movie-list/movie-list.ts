@@ -4,21 +4,38 @@ import { MovieApi } from '../../services/movie-api';
 import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MovieItem } from './movie-item/movie-item';
+import { MovieModal } from './movie-modal/movie-modal';
+import { StreamingChannel } from '../../models/StreamingChannel';
 
 @Component({
-    imports: [MovieItem],
+    imports: [MovieItem, MovieModal],
     selector: 'app-movie-list',
     styleUrl: './movie-list.css',
     templateUrl: './movie-list.html'
 })
 export class MovieList implements OnInit, OnDestroy {
 
+    channelList = signal<StreamingChannel[]>([]);
     movieList = signal<Movie[]>([]);
     private subscription: Subscription = new Subscription();
     constructor(private api: MovieApi) {}
 
     ngOnInit(): void {
         this.onGetMovieList();
+        this.onGetChannelList();
+    }
+
+    onGetChannelList(): void {
+        this.subscription.add(
+            this.api.getChannelList().subscribe({
+                next: (channelList: StreamingChannel[]): void => {
+                    this.channelList.set(channelList);
+                },
+                error: (e: HttpErrorResponse) => {
+                    console.error(`Cannot load channels: ${e.status} - ${e.message}`);
+                }
+            })
+        );
     }
 
     onGetMovieList(): void {
@@ -32,6 +49,19 @@ export class MovieList implements OnInit, OnDestroy {
                 }
             })
         );
+    }
+
+    onAddMovie(movie: Movie) {
+        this.subscription.add(
+            this.api.addMovie(movie).subscribe({
+                error: (e: HttpErrorResponse) => {
+                    console.log(e)
+                },
+                complete: (): void => {
+                    this.onGetMovieList();
+                }
+            })
+        )
     }
 
     onDeleteMovie(movieId: number): void {
