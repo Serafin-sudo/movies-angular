@@ -5,6 +5,7 @@
                 <h2 class="fw-bold">Films</h2>
                 <button class="btn btn-warning btn-lg"
                 type="button"
+                (click)="onSelectMovie(null)"
                 data-bs-toggle="modal"
                 data-bs-target="#addMovieModal">
                 + Add
@@ -15,6 +16,7 @@
                 @for(movie of movieList(); track $index){
                     <app-movie-item
                     [movie]="movie"
+                    (editMovieEvent)="onSelectMovie($event)"
                     (deleteMovieEvent)="onDeleteMovie(movie.id)">
                     </app-movie-item>
                 }@empty {
@@ -26,5 +28,7 @@
 </div>
 <app-movie-modal
     [channelList]="channelList()"
+    [movie]="selectedMovie()"
+    (editMovieEvent)="onUpdateMovie($event)"
     (addMovieEvent)="onAddMovie($event)">
 </app-movie-modal>

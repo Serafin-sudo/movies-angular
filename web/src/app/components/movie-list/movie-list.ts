@@ -16,6 +16,7 @@ import { StreamingChannel } from '../../models/StreamingChannel';
 export class MovieList implements OnInit, OnDestroy {
 
     channelList = signal<StreamingChannel[]>([]);
+    selectedMovie = signal<Movie | null>(null);
     movieList = signal<Movie[]>([]);
     private subscription: Subscription = new Subscription();
     constructor(private api: MovieApi) {}
@@ -36,6 +37,10 @@ export class MovieList implements OnInit, OnDestroy {
                 }
             })
         );
+    }
+
+    onSelectMovie(movie: Movie | null): void {
+        this.selectedMovie.set(movie);
     }
 
     onGetMovieList(): void {
@@ -73,6 +78,15 @@ export class MovieList implements OnInit, OnDestroy {
                 complete: () => {
                     this.onGetMovieList();
                 }
+            })
+        );
+    }
+
+    onUpdateMovie(movie: Movie): void {
+        this.subscription.add(
+            this.api.updateMovie(movie).subscribe({
+                error: (e: HttpErrorResponse) => console.error(e),
+                complete: () => this.onGetMovieList()
             })
         );
     }

@@ -9,10 +9,17 @@ import { Movie } from '../../../models/Movie';
     templateUrl: './movie-item.html',
 })
 export class MovieItem {
+    
     movie: InputSignal<Movie> = input.required()
-    @Output() deleteMovieEvent: EventEmitter<Movie> = new EventEmitter() 
 
+    @Output() deleteMovieEvent: EventEmitter<Movie> = new EventEmitter() 
     deleteMovie(): void {
         this.deleteMovieEvent.emit(this.movie());
     }
+
+    @Output() editMovieEvent: EventEmitter<Movie> = new EventEmitter();
+    editMovie(): void {
+        this.editMovieEvent.emit(this.movie());
+    }
+
 }
